@@ -126,7 +126,6 @@ export default function BuilderPage() {
         // pipeline not found — stay on landing
         window.history.replaceState(null, "", "/");
       });
-  // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   /* ── Keyboard shortcuts ───────────────────────────────────────────── */
@@ -147,12 +146,6 @@ export default function BuilderPage() {
 
   /* ── Create blank pipeline ─────────────────────────────────────────── */
   const handleCreateBlank = useCallback(() => {
-    const startNode: Node = {
-      id: "start_1",
-      type: "start",
-      position: { x: 200, y: 250 },
-      data: { label: "Start", node_type: "start", config: {} },
-    };
     usePipelineStore.getState().loadPipeline({
       id: "",
       name: "Untitled Pipeline",

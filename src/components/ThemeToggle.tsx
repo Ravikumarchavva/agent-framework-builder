@@ -6,17 +6,17 @@
 
 "use client";
 
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { Moon, Sun } from "lucide-react";
 import { Button } from "./ui/Button";
 
-export function ThemeToggle() {
-  const [theme, setTheme] = useState<"dark" | "light">("dark");
+function getInitialTheme(): "dark" | "light" {
+  if (typeof window === "undefined") return "dark";
+  return (localStorage.getItem("builder-theme") ?? "dark") as "dark" | "light";
+}
 
-  useEffect(() => {
-    const saved = (localStorage.getItem("builder-theme") ?? "dark") as "dark" | "light";
-    setTheme(saved);
-  }, []);
+export function ThemeToggle() {
+  const [theme, setTheme] = useState<"dark" | "light">(getInitialTheme);
 
   const toggle = () => {
     const next = theme === "dark" ? "light" : "dark";

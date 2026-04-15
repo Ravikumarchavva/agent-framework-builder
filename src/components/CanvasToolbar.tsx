@@ -1,11 +1,11 @@
 ﻿"use client";
 
-import { useState, useRef, useCallback } from "react";
+import { useState, useRef } from "react";
 import { usePipelineStore } from "@/store/pipeline-store";
 import { api } from "@/lib/api";
 import { Button, Badge, Input } from "@/components/ui";
 import { ThemeToggle } from "@/components/ThemeToggle";
-import { ChevronLeft, Play, Save, Settings2, Trash2, Code2, Copy, Pencil, Network } from "lucide-react";
+import { ChevronLeft, Play, Save, Trash2, Code2, Pencil } from "lucide-react";
 
 interface CanvasToolbarProps {
   onRun: () => void;

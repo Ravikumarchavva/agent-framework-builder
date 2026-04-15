@@ -7,22 +7,12 @@
 
 "use client";
 
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { PanelRightClose } from "lucide-react";
 import { usePipelineStore } from "@/store/pipeline-store";
 import type { RegistryResponse } from "@/types";
 import { Button, Field, FormLabel, Input, Textarea, Select, Switch } from "@/components/ui";
 import styles from "./PropertyPanel.module.css";
-
-/* ── Thin Label alias for the local section headers ──────────────────── */
-
-function Label({ children }: { children: React.ReactNode }) {
-  return (
-    <label className={styles.label}>
-      {children}
-    </label>
-  );
-}
 
 function SectionDivider({ children }: { children: React.ReactNode }) {
   return <span className={styles.sectionDivider}>{children}</span>;
@@ -828,25 +818,19 @@ export function PropertyPanel({ registry, onCollapse }: PropertyPanelProps) {
 
   /* Keep a ref to the latest config so onUpdate stays stable across keystrokes */
   const configRef = useRef(config);
-  configRef.current = config;
+  useEffect(() => { configRef.current = config; });
 
-  const onUpdate = useCallback(
-    (patch: Record<string, unknown>) => {
-      if (!selectedNodeId) return;
-      updateNodeData(selectedNodeId, {
-        config: { ...configRef.current, ...patch },
-      });
-    },
-    [selectedNodeId, updateNodeData]
-  );
+  const onUpdate = (patch: Record<string, unknown>) => {
+    if (!selectedNodeId) return;
+    updateNodeData(selectedNodeId, {
+      config: { ...configRef.current, ...patch },
+    });
+  };
 
-  const onLabelChange = useCallback(
-    (v: string) => {
-      if (!selectedNodeId) return;
-      updateNodeData(selectedNodeId, { label: v });
-    },
-    [selectedNodeId, updateNodeData]
-  );
+  const onLabelChange = (v: string) => {
+    if (!selectedNodeId) return;
+    updateNodeData(selectedNodeId, { label: v });
+  };
 
   const FormComponent = FORM_MAP[nodeType];
 
